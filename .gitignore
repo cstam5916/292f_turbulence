@@ -5,3 +5,9 @@
 
 # pycache
 __pycache__/
+
+*.tar.gz
+*.ipynb
+
+Eagle_dataset
+Eagle_dataset/*

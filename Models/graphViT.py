@@ -43,6 +43,7 @@ class GraphViT(nn.Module):
             # This attention_mask deals with the ghost nodes needed to batch multiple simulations
             attention_mask = clusters_mask[:, t - 1].sum(-1, keepdim=True) == 0
             attention_mask = attention_mask.unsqueeze(1).repeat(1, len(self.attention), 1, W.shape[1]).view(-1, W.shape[1], W.shape[1])
+            attention_mask = attention_mask.expand(-1, W.shape[1], W.shape[1])
             attention_mask[:, torch.eye(W.shape[1], dtype=torch.bool)] = False
             attention_mask = attention_mask.transpose(-1, -2)
 
@@ -209,7 +210,6 @@ class Positional_Encoder(nn.Module):
         relative_positions = pos_embeddings.scatter(-2, clusters.reshape(B, -1, 1).repeat(1, 1, S),
                                                     pos_embeddings.view(B, -1, S))
         relative_positions = relative_positions[:, :N]
-
         nodes_embedding = torch.cat([self.embed(mesh_pos), relative_positions], dim=-1)
 
         return nodes_embedding, self.embed(clusters_centers)

@@ -71,7 +71,6 @@ class EagleDataset(Dataset):
         starting from our pre-trained model, but consider computing the statistics
         on the full dataset if you want to train from scratch.
     """
-
     w_len: int
     split: str
     n_cluster: int
@@ -323,7 +322,7 @@ def collate(x_list: List[Dict[str, torch.Tensor]]) -> Dict[str, torch.Tensor]:
     C_max = max([x["cluster"].shape[-2] for x in x_list])
 
     for batch, x in enumerate(x_list):
-        # This step add fantom nodes to reach N_max + 1 nodes
+        # This step add phantom nodes to reach N_max + 1 nodes
         for key in ["mesh_pos", "velocity", "pressure"]:
             tensor = x[key]
             T, N, S = tensor.shape
